@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1>Campus Lost &amp; Found</h1>
+    <p>Lost something in the hostel or on campus? Post it here. Found something? Post that too.</p>
+    <div class="stats">
+      <span><b id="countLost">0</b> lost</span>
+      <span><b id="countFound">0</b> found</span>
+      <span><b id="countReturned">0</b> returned</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: form to add an item -->
+    <section class="panel">
+      <h2>Report an item</h2>
+      <form id="itemForm">
+        <div class="switch">
+          <label><input type="radio" name="type" value="lost" checked> I lost it</label>
+          <label><input type="radio" name="type" value="found"> I found it</label>
+        </div>
+
+        <label for="name">Item name</label>
+        <input type="text" id="name" placeholder="e.g. Black water bottle" required>
+
+        <label for="category">Category</label>
+        <select id="category">
+          <option>ID card / Documents</option>
+          <option>Electronics</option>
+          <option>Books / Notes</option>
+          <option>Keys</option>
+          <option>Clothing / Bags</option>
+          <option>Other</option>
+        </select>
+
+        <label for="place">Where?</label>
+        <select id="place">
+          <option>Boys Hostel</option>
+          <option>Girls Hostel</option>
+          <option>Library</option>
+          <option>Canteen</option>
+          <option>Classroom / Lab</option>
+          <option>Playground</option>
+          <option>Bus / Bus stop</option>
+          <option>Other</option>
+        </select>
+
+        <label for="date">Date</label>
+        <input type="date" id="date" required>
+
+        <label for="desc">Details (colour, brand, marks)</label>
+        <textarea id="desc" rows="3" placeholder="Anything that helps identify it"></textarea>
+
+        <label for="contact">Your name and phone</label>
+        <input type="text" id="contact" placeholder="e.g. Ravi - 98765 43210" required>
+
+        <button type="submit" class="btn-main">Post item</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: search + list of items -->
+    <section>
+      <div class="tools">
+        <input type="search" id="search" placeholder="Search by name, place or details">
+        <select id="filter">
+          <option value="all">All items</option>
+          <option value="lost">Lost only</option>
+          <option value="found">Found only</option>
+          <option value="returned">Returned</option>
+        </select>
+      </div>
+
+      <div id="itemList" class="list"></div>
+      <p id="emptyMsg" class="empty" hidden>No items match. Try a different search, or post the first one.</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

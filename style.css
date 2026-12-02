@@ -1,0 +1,157 @@
+/* ---------- Colours (change these to restyle everything) ---------- */
+:root {
+  --bg: #e9eef3;
+  --ink: #16233b;
+  --muted: #5d6b82;
+  --white: #ffffff;
+  --lost: #f0a500;    
+  --found: #0f8b8d;   
+  --done: #8a94a6;    
+  --line: #cfd8e3;
+  --surface: #ffffff;
+  --head: #16233b;
+  --danger: #a32020;
+  color-scheme: light dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Dark mode colours (used automatically if the device is in dark mode) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1524; --ink: #e6ecf5; --muted: #9aa8bf; --line: #2a3750;
+    --surface: #17213a; --head: #1d2b4a; --done: #6b7689; --danger: #ff8a8a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+/* ---------- Header ---------- */
+.top {
+  background: var(--head);
+  color: #fff;
+  padding: 28px 20px 22px;
+  text-align: center;
+}
+.top h1 { margin: 0 0 6px; font-size: 2rem; }
+.top p { margin: 0 auto 14px; max-width: 520px; color: #c6d0e0; }
+.stats { display: flex; justify-content: center; gap: 22px; }
+.stats b { font-size: 1.4rem; color: var(--lost); }
+
+/* ---------- Layout: form on the left, list on the right ---------- */
+.layout {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- Form ---------- */
+.panel {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.panel h2 { margin-top: 0; }
+
+label { display: block; margin: 12px 0 4px; font-size: 0.9rem; font-weight: bold; }
+
+input[type="text"], input[type="date"], input[type="search"], select, textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 3px solid #8fb5ff;
+  outline-offset: 1px;
+}
+
+.switch { display: flex; gap: 8px; }
+.switch label {
+  flex: 1; margin: 0; padding: 8px; text-align: center;
+  border: 2px solid var(--line); border-radius: 6px; cursor: pointer;
+}
+.switch input { margin-right: 4px; }
+
+button {
+  font: inherit; cursor: pointer; border: none; border-radius: 6px;
+  padding: 8px 14px;
+}
+.btn-main {
+  width: 100%; margin-top: 18px; padding: 11px;
+  background: var(--head); color: #fff; font-weight: bold;
+}
+.btn-main:hover { filter: brightness(1.25); }
+
+/* ---------- Search bar ---------- */
+.tools { display: flex; gap: 10px; margin-bottom: 16px; }
+.tools select { width: 150px; }
+
+/* ---------- Item cards (styled like luggage tags) ---------- */
+.list { display: grid; gap: 14px; }
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 10px solid var(--lost);
+  border-radius: 10px;
+  padding: 16px 16px 14px 44px;
+}
+.card.found { border-left-color: var(--found); }
+.card.returned { border-left-color: var(--done); opacity: 0.7; }
+
+/* the punched hole of the tag */
+.card::before {
+  content: "";
+  position: absolute;
+  left: 14px; top: 18px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line);
+}
+
+.card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.badge {
+  display: inline-block; padding: 1px 8px; margin-right: 6px;
+  border-radius: 10px; font-size: 0.75rem; font-weight: bold;
+  background: var(--lost); color: #16233b;
+}
+.card.found .badge { background: var(--found); color: var(--white); }
+.card.returned .badge { background: var(--done); color: var(--white); }
+
+.meta { color: var(--muted); font-size: 0.85rem; margin: 2px 0 6px; }
+.card p { margin: 4px 0; }
+.contact { font-weight: bold; }
+
+.actions { margin-top: 10px; display: flex; gap: 8px; }
+.btn-small { background: var(--bg); color: var(--ink); font-size: 0.85rem; }
+.btn-small:hover { background: var(--line); }
+.btn-delete { color: var(--danger); }
+
+.empty { text-align: center; color: var(--muted); padding: 30px 0; }
+
+/* ---------- Mobile: stack form above list ---------- */
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .tools { flex-direction: column; }
+  .tools select { width: 100%; }
+}
